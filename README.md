@@ -35,7 +35,7 @@ Get an API token at [console.apify.com/settings/integrations](https://console.ap
 ### Python
 
 ```bash
-pip install apify-client
+pip install "apify-client>=3"
 python examples/run.py
 ```
 
@@ -54,7 +54,7 @@ run = client.actor("rel8ble/go4worldbusiness-scraper").call(run_input={
     "manufacturersOnly": True,
     "onlyWithWebsite": True
 })
-for item in client.dataset(run["defaultDatasetId"]).iterate_items():
+for item in client.dataset(run.default_dataset_id).iterate_items():
     print(item)
 ```
 
